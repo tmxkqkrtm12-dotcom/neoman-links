@@ -122,9 +122,12 @@ section{scroll-margin-top:72px}
 const NOTICE = [
   "이 포스팅은 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공 받습니다.",
   "이 포스팅은 웰로 파트너스 활동의 일환으로, 이에 따른 수익을 제공받습니다.",
-  "이 포스팅은 네이버 쇼핑커넥트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.",
   "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 ];
+// 크리에이터샵 주소 버튼 자리(12/04). 사장이 주소를 줄 때까지 비워 둠. 채우면 가게 고르기 줄 아래에 버튼이 생김
+const CREATOR_SHOP_URL = "";
+if (CREATOR_SHOP_URL) { const sh = document.getElementById("shops"); if (sh) sh.insertAdjacentHTML("afterend", '<a class="shop" href="' + CREATOR_SHOP_URL + '" target="_blank" rel="noopener"><span>느루가 고른 샵 보러 가기<small>네이버 크리에이터샵</small></span><span class="arrow">›</span></a>'); }
 const K = id => "https://gift-link.kakao.com/c/" + id;
 const SECTIONS = [
   { title: "새로 들어온 잇템", badge: "", off:0, go:"구경하기 →", items: [

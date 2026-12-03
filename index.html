@@ -75,6 +75,7 @@ a.shop{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14p
 a.shop small{display:block;font-size:12px;font-weight:600;opacity:.95}
 a.shop .arrow{margin-left:auto;font-size:20px}
 footer{margin-top:36px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6}
+footer .follow{margin:8px 0 0}footer .follow a{color:inherit;font-size:14px;text-decoration:underline}
 .hide{display:none!important}
 .xs{display:none!important}
 @supports (overflow:clip){html,body{overflow-x:clip}}  /* hidden이면 가게 칸 sticky가 안 붙음 */
@@ -109,7 +110,11 @@ section{scroll-margin-top:72px}
   <nav class="nav" id="chips" aria-label="묶음으로 바로가기"></nav>
   <form class="find" id="find" style="display:none"><input id="q"><button>찾기</button></form>
   <main id="app"></main>
-  <footer>새 링크는 맨 위에 올라와요. 저장해 두고 필요할 때 꺼내 보세요.</footer>
+  <footer>새 링크는 맨 위에 올라와요. 저장해 두고 필요할 때 꺼내 보세요.
+    <p class="follow">남들 모르는 숨은 꿀팁은 여기서 매일 몰래 풀거든요 🤫</p>
+    <p class="follow"><a href="https://www.threads.com/@neoman.molla" target="_blank" rel="noopener"><b>스레드</b> 매일 툭 던지는 반말 꿀팁</a></p>
+    <p class="follow"><a href="https://www.instagram.com/neoman.molla/" target="_blank" rel="noopener"><b>인스타</b> AI 꿀팁 카드 몰래 챙기기</a></p>
+  </footer>
 </div>
 <script>
 // 본부가 고치는 곳: 새 회차는 SECTIONS 맨 앞에 넣는다. 지난 회차는 지우지 않고 아래로 둔다.

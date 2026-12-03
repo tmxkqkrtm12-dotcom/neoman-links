@@ -76,6 +76,20 @@ a.shop small{display:block;font-size:12px;font-weight:600;opacity:.95}
 a.shop .arrow{margin-left:auto;font-size:20px}
 footer{margin-top:36px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6}
 .hide{display:none!important}
+.xs{display:none!important}
+@supports (overflow:clip){html,body{overflow-x:clip}}  /* hidden이면 가게 칸 sticky가 안 붙음 */
+/* 12/03 가게 고르기(사장 말 '웰로,쿠팡,쇼핑커넥트,카카오샵 등으로 분류를 쉽게'). 칸 순서 = 쿠팡, 쇼핑커넥트, 카카오, 웰로 */
+.shops{position:sticky;top:0;z-index:5;margin:10px -14px 0;padding:8px 14px;background:var(--bg);display:grid;grid-template-columns:.8fr 1fr 1.35fr 1fr 1fr;gap:5px}
+.shops button{font:inherit;min-height:48px;padding:4px 2px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;word-break:keep-all}
+.shops button b{font-size:14px;font-weight:800;letter-spacing:-.4px}
+.shops button small{font-size:11.5px;font-weight:600;color:var(--sub)}
+.shops button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.shops button[aria-pressed="true"] small{color:#D6EBDF}
+.sgroup{margin-top:30px}
+.shophead{display:flex;align-items:baseline;gap:8px;margin:0;padding:0 0 8px;border-bottom:3px solid var(--brand);font-size:22px;font-weight:900;letter-spacing:-.6px;scroll-margin-top:72px}
+.shophead span{font-size:14px;font-weight:700;color:var(--sub);letter-spacing:0}
+.sgroup section:first-of-type{margin-top:16px}
+section{scroll-margin-top:72px}
 </style>
 </head>
 <body>
@@ -90,9 +104,10 @@ footer{margin-top:36px;text-align:center;color:var(--sub);font-size:13px;line-he
     <div class="notice" id="notice"></div>
     <div class="srch"><input id="s" type="search" placeholder="게시물에서 본 번호나 물건 이름 (예: 29, 담요)" aria-label="물건 검색">
       <p class="smsg" id="smsg" role="status"></p></div>
-    <nav class="nav" id="chips" aria-label="묶음으로 바로가기"></nav>
-    <form class="find" id="find" style="display:none"><input id="q"><button>찾기</button></form>
   </header>
+  <div class="shops" id="shops" role="group" aria-label="가게 고르기"></div>
+  <nav class="nav" id="chips" aria-label="묶음으로 바로가기"></nav>
+  <form class="find" id="find" style="display:none"><input id="q"><button>찾기</button></form>
   <main id="app"></main>
   <footer>새 링크는 맨 위에 올라와요. 저장해 두고 필요할 때 꺼내 보세요.</footer>
 </div>
@@ -350,34 +365,48 @@ const OFF_DAY = "11/18";
 // 끝난 묶음(지운 번호). 게시물에 남은 번호를 치면 끝났다고 알려 준다.
 const ENDED = {6:"수능 선물", 7:"수능 선물", 8:"수능 선물", 9:"수능 선물", 10:"수능 선물", 11:"수능 선물"};
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-const store = u => !u ? "카카오 선물하기" : /coupang/.test(u) ? "쿠팡" : /naver/.test(u) ? "네이버" : /welfarehello/.test(u) ? "웰로" : "";
+// 12/03 가게는 url로만 판정(SECTIONS를 손으로 옮기지 않음). 새 회차를 맨 앞에 넣어도 자기 가게 자리로 감
+const SHOPS = [["cp","쿠팡","쿠팡"],["sc","쇼핑커넥트","쇼핑커넥트"],["kk","카카오","카카오 선물하기"],["wl","웰로","웰로 고향사랑 답례품"],["etc","그 밖","그 밖의 가게"]];
+const shopOf = u => !u || /kakao/.test(u) ? "kk" : /coupang/.test(u) ? "cp" : /welfarehello/.test(u) ? "wl" : /naver/.test(u) ? "sc" : "etc";
+const store = u => SHOPS.find(x => x[0] === shopOf(u))[1];
 document.getElementById("notice").innerHTML = NOTICE.map(t => "<p>" + esc(t) + "</p>").join("");  // 반대 채점 1120: 문장마다 줄 바꿈(.notice white-space:pre-line), 글자는 그대로
 const all = {}; for (const sec of SECTIONS) for (const it of sec.items) all[it.n] = Object.assign({go: sec.go}, it);
 let h = "";
 const IMG = "../../../../neoman-links/img/";  // 시안 폴더에서 원본 사진을 읽는 길. 실제 적용할 땐 "img/"로
 document.querySelectorAll("img.avatar").forEach(e => e.src = IMG + "profile.jpg");
 const BTN = u => !u ? "카카오" : /coupang/.test(u) ? "쿠팡" : /naver/.test(u) ? "네이버" : /welfarehello/.test(u) ? "웰로" : "";
-const card = (it, sec) => `<a class="item" id="n${it.n}" href="${it.url || K(it.id)}" target="_blank" rel="noopener"><div class="pic"><img src="${IMG}${it.id}.jpg" alt="${esc(it.name)}" loading="lazy" width="400" height="400"><span class="num">${it.n}번</span><span class="store">${esc(store(it.url))}</span></div><div class="body"><span class="who">${esc(it.who)}</span><span class="name">${esc(it.name)}</span><span class="go">${BTN(it.url)}에서 지금 가격 ›</span></div></a>`;
+const card = (it, sec) => `<a class="item" id="n${it.n}" data-n="${it.n}" data-shop="${shopOf(it.url)}" href="${it.url || K(it.id)}" target="_blank" rel="noopener"><div class="pic"><img src="${IMG}${it.id}.jpg" alt="${esc(it.name)}" loading="lazy" width="400" height="400"><span class="num">${it.n}번</span><span class="store">${esc(store(it.url))}</span></div><div class="body"><span class="who">${esc(it.who)}</span><span class="name">${esc(it.name)}</span><span class="go">${BTN(it.url)}에서 지금 가격 ›</span></div></a>`;
 const pk = PICK.map(n => all[n]).filter(Boolean);
 if (pk.length) {
   h += `<section class="pickbox" id="pick"><div class="sec-head"><h2>이번 주 느루 픽</h2></div><p class="picksub">추워지기 전에 쟁여 둘 것만 골랐어요</p><div class="pickrow">`;
-  for (const it of pk) h += card(it).replace(/ id="n\d+"/, "");
+  for (const it of pk) h += card(it).replace(/ id="n\d+" data-n="\d+"/, "");
   h += `</div><a class="shop" href="https://cshop.naver.com/neoman_molla/products" target="_blank" rel="noopener"><span>🔥 느루가 낋여온 특가 할인 템<small>네이버 스토어에서 더 많은 할인템 보기</small></span><span class="arrow">›</span></a></section>`;
 }
-SECTIONS.forEach((sec, si) => {
-  h += `<section id="s${si}"><div class="sec-head"><h2>${esc(sec.title)}</h2></div>`;
-  if (sec.badge || sec.off) h += `<div class="meta">${sec.badge ? `<span class="tag">${esc(sec.badge)}</span>` : ""}${sec.off ? `<span class="off">최대 ${sec.off}% 할인</span>` : ""}</div>`; else h += `<div style="height:10px"></div>`;
-  h += `<div class="grid">`;
-  for (const it of sec.items) h += card(it, sec);
-  h += `</div>`;
-  if (sec.blog) h += `<a class="cta" href="${sec.blog.url}" target="_blank" rel="noopener">${esc(sec.blog.text)}</a>`;
-  h += `</section>`;
+// 12/03 가게별 묶음: 쿠팡 → 쇼핑커넥트 → 카카오 선물하기 → 웰로. 한 묶음에 가게가 섞이면 가게마다 나눠 각자 자리로
+const groups = {}; SHOPS.forEach(x => groups[x[0]] = []);
+SECTIONS.forEach(sec => {
+  const parts = {};
+  for (const it of sec.items) (parts[shopOf(it.url)] = parts[shopOf(it.url)] || []).push(it);
+  const home = shopOf(sec.items[0] && sec.items[0].url);
+  for (const k in parts) groups[k].push({sec, items: parts[k], blog: k === home ? sec.blog : null});
 });
-{ const defs = [["겨울템", /겨울/], ["연말 선물", /선물/], ["고향 답례품", /답례품/], ["주방", /주방/], ["욕실, 빨래", /욕실/], ["간식", /간식/]];
-  let nv = '<a href="#pick">이번 주 픽</a>';
-  for (const [t, re] of defs) { const i = SECTIONS.findIndex(x => re.test(x.title)); if (i >= 0) nv += `<a href="#s${i}">${t}</a>`; }
-  document.getElementById("chips").innerHTML = nv; }
-h += `<section><div class="sec-head"><h2>연말 전에 챙길 혜택</h2></div>`;
+const CNT = {all: 0}; let si = 0;
+for (const [k, short, full] of SHOPS) {
+  const list = groups[k]; const c = list.reduce((a, p) => a + p.items.length, 0); CNT[k] = c; CNT.all += c;
+  if (!c) continue;
+  h += `<div class="sgroup" data-shop="${k}"><h2 class="shophead" id="g-${k}">${esc(full)}<span>${c}개</span></h2>`;
+  for (const {sec, items, blog} of list) {
+    h += `<section id="s${si++}" data-title="${esc(sec.title)}"><div class="sec-head"><h2>${esc(sec.title)}</h2></div>`;
+    if (sec.badge || sec.off) h += `<div class="meta">${sec.badge ? `<span class="tag">${esc(sec.badge)}</span>` : ""}${sec.off ? `<span class="off">최대 ${sec.off}% 할인</span>` : ""}</div>`; else h += `<div style="height:10px"></div>`;
+    h += `<div class="grid">`;
+    for (const it of items) h += card(it, sec);
+    h += `</div>`;
+    if (blog) h += `<a class="cta" href="${blog.url}" target="_blank" rel="noopener">${esc(blog.text)}</a>`;
+    h += `</section>`;
+  }
+  h += `</div>`;
+}
+h += `<section data-shop="wl"><div class="sec-head"><h2>연말 전에 챙길 혜택</h2></div>`;
 for (const e of EXTRA) h += `<a class="wide" href="${e.url}" target="_blank" rel="noopener"><div><div class="t">${esc(e.t)}</div><div class="s">${esc(e.s)}</div></div><span class="arrow">›</span></a>`;
 h += `</section>`;
 // 11/19 17:4x 사장 말 "상품페이지에서 반품을 하고싶다고 하면 우리는 어떻게 해야해? 무사히 해드리고 싶은데"
@@ -388,18 +417,41 @@ h += `<a class="cta" href="https://blog.naver.com/lee1994_" target="_blank" rel=
 document.getElementById("app").innerHTML = h;
 // 11/17 사장 말 '사이트마다 검색 창도 하나 … 필요하신게 있으면 물건을 검색하세요! "담요" "핸드크림"': 이름, 받는 사람 글자로 거름
 const sIn = document.getElementById("s"), sMsg = document.getElementById("smsg");
+const CHIPS = [["겨울템", /겨울/], ["연말 선물", /선물/], ["고향 답례품", /답례품/], ["주방", /주방/], ["욕실, 빨래", /욕실/], ["간식", /간식/]];
+function drawChips() {  // 12/03 지금 보이는 가게 안에서 첫 묶음으로
+  let nv = document.querySelector("#pick:not(.xs)") ? '<a href="#pick">이번 주 픽</a>' : "";
+  const secs = [...document.querySelectorAll("#app .sgroup:not(.xs) section[data-title]")];
+  for (const [t, re] of CHIPS) { const x = secs.find(e => re.test(e.dataset.title)); if (x) nv += `<a href="#${x.id}">${t}</a>`; }
+  document.getElementById("chips").innerHTML = nv;
+}
+// 12/03 가게 고르기 칸
+let SHOP = "all";
+document.getElementById("shops").innerHTML = [["all", "전체"], ...SHOPS.filter(x => CNT[x[0]]).map(x => [x[0], x[1]])]
+  .map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === "all"}"><b>${t}</b><small>${CNT[k]}개</small></button>`).join("");
+function setShop(k, keepScroll) {
+  SHOP = k;
+  document.querySelectorAll("#shops button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  document.querySelectorAll("#app [data-shop]").forEach(e => e.classList.toggle("xs", k !== "all" && e.dataset.shop !== k));
+  const pb = document.getElementById("pick"); if (pb) pb.classList.toggle("xs", k !== "all" && !pb.querySelector("a.item:not(.xs)"));
+  if (sIn.value.trim() && !/^\D*\d+\D*$/.test(sIn.value)) filt(sIn.value);
+  drawChips();
+  if (!keepScroll) { const bar = document.getElementById("shops"); const top = bar.getBoundingClientRect().top + scrollY; if (scrollY > top) scrollTo({top}); }
+}
+drawChips();
+document.getElementById("shops").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setShop(b.dataset.k); });
 function filt(q, go2) {
   q = q.trim().replace(/\s+/g, ""); { const mm = /^(?:no\.?|#|번호)?(\d+)(?:번째|번|호)?\.?$/i.exec(q); if (mm) q = mm[1]; }  // 11/19 사장 "80번을 치면 안나와": 80번, #80, 80호도 번호로
-  if (/^\d+$/.test(q)) { const el = document.getElementById("n" + q); document.querySelectorAll("#app .hide").forEach(x => x.classList.remove("hide")); if (el) { if (go2 || q.length >= 1) { el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2000); } sMsg.innerHTML = q + "번 찾았어요"; } else { sMsg.innerHTML = ENDED[q] ? `${q}번은 ${ENDED[q]}이라 끝났어요. 위 '이번 주 느루 픽'을 봐요` : q + "번은 아직 없어요"; } return; }
+  if (/^\d+$/.test(q)) { const els = [...document.querySelectorAll('#app .sgroup a.item[data-n="' + q + '"]')]; const el = els.find(x => !x.closest(".xs")) || els[0]; if (el && el.closest(".xs")) setShop("all", true); document.querySelectorAll("#app .hide").forEach(x => x.classList.remove("hide")); if (el) { if (els.length > 1) els.forEach(x => { x.classList.add("flash"); setTimeout(() => x.classList.remove("flash"), 3000); }); if (go2 || q.length >= 1) { el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2000); } sMsg.innerHTML = els.length > 1 ? `${q}번이 ${els.length}개예요(${els.map(x => store(x.getAttribute("href"))).join(", ")}). 빨간 테두리를 봐요` : q + "번 찾았어요"; } else { sMsg.innerHTML = ENDED[q] ? `${q}번은 ${ENDED[q]}이라 끝났어요. 위 '이번 주 느루 픽'을 봐요` : q + "번은 아직 없어요"; } return; }
   let n = 0;
   document.querySelectorAll("#app section").forEach(sec => {
     const items = sec.querySelectorAll("a.item");
     if (!q) { sec.classList.remove("hide"); items.forEach(i => i.classList.remove("hide")); return; }
     let shown = 0;
-    items.forEach(i => { const t = [...i.querySelectorAll(".name,.who")].map(x => x.textContent).join("").replace(/\s+/g, ""); const ok = t.includes(q); i.classList.toggle("hide", !ok); if (ok) shown++; });
+    items.forEach(i => { const t = [...i.querySelectorAll(".name,.who")].map(x => x.textContent).join("").replace(/\s+/g, ""); const ok = t.includes(q); i.classList.toggle("hide", !ok); if (ok && !i.closest(".xs")) shown++; });
     sec.classList.toggle("hide", shown === 0);
     n += shown;
   });
+  document.querySelectorAll("#app .sgroup").forEach(g => g.classList.toggle("hide", !!q && !g.querySelector("section:not(.hide)")));
   if (go2 && q && n) { const f = document.querySelector("#app a.item:not(.hide)"); if (f) f.scrollIntoView({behavior: "smooth", block: "center"}); }
   sMsg.innerHTML = !q ? "" : n ? `${n}개 찾았어요` : `'${esc(q)}' 물건은 여기엔 아직 없어요.<br>위 버튼 물건은 바로 있어요. <a href="https://cshop.naver.com/neoman_molla/products" target="_blank" rel="noopener">느루가 낋여온 특가 할인 템에서 더 찾아보기 ›</a>`;
 }
@@ -410,9 +462,10 @@ document.getElementById("find").addEventListener("submit", e => { e.preventDefau
   const el = document.getElementById("n" + document.getElementById("q").value.trim());
   if (!el) { alert(ENDED[document.getElementById("q").value.trim()] ? "그 번호는 끝난 선물이에요" : "그 번호는 아직 없어요"); return; }
   if (sIn.value) { sIn.value = ""; filt(""); }
+  if (el.closest(".xs")) setShop("all", true);
   el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2000); });
 // 11/19 본부: 주소 끝 #n15 처럼 번호를 붙이면 그 물건으로 바로 이동(노션 자료에서 번호 링크용)
-function goHash(){const m=/^#n(\d+)$/.exec(location.hash);if(!m)return;const el=document.getElementById("n"+m[1]);if(!el)return;el.scrollIntoView({block:"center"});el.style.outline="4px solid #F26B1D";el.style.borderRadius="12px";setTimeout(()=>{el.style.outline=""},4000)}
+function goHash(){const g=/^#(cp|sc|kk|wl)$/.exec(location.hash);if(g&&CNT[g[1]]){setShop(g[1],true);return;}const m=/^#n(\d+)$/.exec(location.hash);if(!m)return;const el=document.getElementById("n"+m[1]);if(!el)return;if(el.closest(".xs"))setShop("all",true);el.scrollIntoView({block:"center"});el.style.outline="4px solid #F26B1D";el.style.borderRadius="12px";setTimeout(()=>{el.style.outline=""},4000)}
 window.addEventListener("hashchange",goHash);window.addEventListener("load",()=>setTimeout(goHash,300));
 </script>
 </body>

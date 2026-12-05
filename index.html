@@ -131,12 +131,6 @@ if (CREATOR_SHOP_URL) { const sh = document.getElementById("shops"); if (sh) sh.
 const K = id => "https://gift-link.kakao.com/c/" + id;
 const SECTIONS = [
   { title: "새로 들어온 잇템", badge: "", off:0, go:"구경하기 →", items: [
-    { n:145, id:"cp145", url:"https://link.coupang.com/a/ja38ZaMkh2", who:"겨울마다 창가 외풍에 발이 시린 사람", name:"탐사 국내생산 3중 단열 뽁뽁이, 8천 원 안쪽" },
-    { n:146, id:"cp146", url:"https://link.coupang.com/a/ja4bokoURU", who:"옷장 문 열면 꿉꿉한 냄새 나는 사람", name:"탐사 습기제거제 260g 10개, 7천 원대" },
-    { n:147, id:"cp147", url:"https://link.coupang.com/a/ja4dgkE8EC", who:"니트 벗을 때 찌릿한 정전기 싫은 사람", name:"하시 정전기 방지 스프레이 300ml, 1만 원 안쪽" },
-    { n:148, id:"cp148", url:"https://link.coupang.com/a/jcEYE46xvE", who:"출근길 손이 꽁꽁 어는 사람", name:"하루온 군인핫팩 160g 30개, 1만 원대" },
-    { n:149, id:"cp149", url:"https://link.coupang.com/a/jcEZ1JRBxk", who:"잘 때 발이 차가워 깨는 사람", name:"베이직라이프 수면양말 5켤레, 9천 원 안쪽" },
-    { n:150, id:"cp150", url:"https://link.coupang.com/a/jcE0CGyvdY", who:"아침마다 차 유리 성에 긁는 사람", name:"비바어스 성에제거 눈쓸개, 1만 원대" },
     { n:151, id:"cp151", url:"https://link.coupang.com/a/jejIGFafLg", who:"창틈 바람에 방이 금방 식는 사람", name:"코멧 국내생산 우레탄 문풍지 3m 5개, 6천 원대" },
     { n:152, id:"cp152", url:"https://link.coupang.com/a/jejJ19Omxo", who:"책상 앞에 앉으면 무릎이 시린 사람", name:"더자리 마이블랭킷 극세사 담요, 5천 원대" },
     { n:153, id:"cp153", url:"https://link.coupang.com/a/jejLeq0Zcy", who:"이불 속 발끝이 차서 잠 못 드는 사람", name:"디심플 보온 물주머니 2L, 6천 원 안쪽" },
@@ -211,67 +205,6 @@ const SECTIONS = [
   { title: "화장대 위 굴러다니는 립스틱 끝", badge: "", off:55, go:"구경하기 →", items: [
     { n:103, id:"cp103", url:"https://link.coupang.com/a/iXgzcj8M8W", who:"립스틱이 화장대 위를 굴러다녀서 찾을 때마다 짜증 나는 사람", name:"희비키 립스틱 정리함 12칸, 투명 아크릴이라 색이 한눈에 보여요" }
   ]},
-  { title: "행주 쉰내 이제 그만", badge: "", off:15, go:"구경하기 →", items: [
-    { n:100, id:"cp100", url:"https://link.coupang.com/a/iUYXeQdeFM", who:"행주에서 쉰내 나서 자꾸 버리는 사람", name:"국내에서 짠 3겹 소창 행주 3장, 삶아 빨아 오래 쓰는 면행주" }
-  ]},
-  { title: "씻은 채소 물기 한 번에 털기", badge: "", off:45, go:"구경하기 →", items: [
-    { n:101, id:"cp101", url:"https://link.coupang.com/a/iUY2v70Fs4", who:"샐러드에 물 고여서 드레싱이 싱거워지는 사람", name:"돌리기만 하는 야채 탈수기 3L, 채반 따로 빼서 씻기 쉬움" }
-  ]},
-  { title: "냉장고 열 때마다 기분 좋은 유리병", badge: "", off:8, go:"구경하기 →", items: [
-    { n:102, id:"cp102", url:"https://link.coupang.com/a/iUY43CggQm", who:"반찬통 냄새 배고 냉장고 정리 안 돼서 답답한 사람", name:"WECK 743 유리병 850ml 4개, 베이지 뚜껑까지 한 세트" }
-  ]},
-  { title: "김장 김치 끝까지 아삭하게", badge: "", off:50, go:"구경하기 →", items: [
-    { n:99, id:"cp99", url:"https://link.coupang.com/a/iUgrCylHkO", who:"김장 김치 시어 버릴까 걱정인 사람", name:"락앤락 숨쉬는 스텐 김치통 4L 2개, 발효 숨구멍 달림" }
-  ]},
-  { title: "한 알 먹으면 박스째 사게 되는 과일", badge: "", off:52, go:"구경하기 →", items: [
-    { n:98, id:"cp98", url:"https://link.coupang.com/a/iUaonOaTyC", who:"달고 아삭한 포도 찾는 사람, 명절 선물 고민 중인 사람", name:"고당도 특품 샤인머스켓 4kg, 4송이 한 박스" },
-    { n:97, id:"cp97", url:"https://link.coupang.com/a/iUam3ttEya", who:"새콤함보다 달콤한 사과 좋아하는 사람", name:"청송 시나노골드 노란 사과 5kg, 산지에서 바로" }
-  ]},
-  { title: "김치 냄새 안 배는 스텐 반찬통", badge: "", off:15, go:"구경하기 →", items: [
-    { n:96, id:"cp96", url:"https://link.coupang.com/a/iTRrZR5PmS", who:"플라스틱 통에 김치 냄새 배서 속상한 사람", name:"국산 스텐 사각 반찬통 2L, 뚜껑 딸깍 잠그는 밀폐형" }
-  ]},
-  { title: "빨래에서 좋은 냄새 오래 나게", badge: "", off:20, go:"구경하기 →", items: [
-    { n:95, id:"cp95", url:"https://link.coupang.com/a/iSY2BzUIzQ", who:"빨래 냄새 금방 날아가서 아쉬운 사람", name:"아로퓸 향기 부스터 바이올렛 드림 500g, 세탁기에 한 스푼" }
-  ]},
-  { title: "물때 안 끼는 스텐 식기건조대", badge: "", off:35, go:"구경하기 →", items: [
-    { n:94, id:"cp94", url:"https://link.coupang.com/a/iSVzP3MFJQ", who:"설거지 그릇 둘 데 없는 좁은 주방", name:"무디타 304 스텐 식기건조대, 다 쓰면 납작하게 접힘" }
-  ]},
-  { title: "첫눈 오면 바로 끌고 나가는 썰매", badge: "", off:14, go:"구경하기 →", items: [
-    { n:93, id:"cp93", url:"https://link.coupang.com/a/iSS838295o", who:"아기랑 첫 눈썰매 타 보려는 엄마 아빠", name:"등받이 있는 아기 눈썰매, 뒤로 안 넘어가게" }
-  ]},
-  { title: "칫솔 꽂아만 두면 알아서 살균", badge: "", off:22, go:"구경하기 →", items: [
-    { n:92, id:"cp92", url:"https://link.coupang.com/a/iSNuy0SwvY", who:"화장실 칫솔 위생 찜찜한 사람", name:"디하우트 무선 UV 칫솔 살균기, 붙이기만 하면 끝" }
-  ]},
-  { title: "세제 콸콸 쏟는 날은 이제 끝", badge: "", off:58, go:"구경하기 →", items: [
-    { n:91, id:"cp91", url:"https://link.coupang.com/a/iSD7AHaeKO", who:"세제 넣다가 꼭 흘리는 사람", name:"엘이씨 원터치 계량캡 세제통 1L 3개, 뚜껑이 컵이라 딱 그만큼" }
-  ]},
-  { title: "커피 내리는 시간이 예뻐지는 주전자", badge: "", off:57, go:"구경하기 →", items: [
-    { n:90, id:"cp90", url:"https://link.coupang.com/a/iSA6ALlYqG", who:"집에서 드립 커피 내리는 사람", name:"발뮤다 문케틀 블랙, 1도씩 맞추는 감성 전기포트" }
-  ]},
-  { title: "얼룩 닦다 지친 날, 한 장으로 끝", badge: "", off:56, go:"구경하기 →", items: [
-    { n:89, id:"cp89", url:"https://link.coupang.com/a/iSvYXuKZQi", who:"식탁, 싱크대 얼룩 매일 닦는 사람", name:"스카트 잘 닦이는 세정티슈 80매, 뽑아서 쓱 닦으면 끝" }
-  ]},
-  { title: "빨래 냄새 끝, 세탁 3종 쟁여 두기", badge: "", off:54, go:"구경하기 →", items: [
-    { n:86, id:"cp86", url:"https://link.coupang.com/a/iQ7PTSQGTk", who:"수건에서 쉰내 나는 사람", name:"퍼실 삶음파워 2.5L, 안 삶아도 삶은 것처럼" },
-    { n:87, id:"cp87", url:"https://link.coupang.com/a/iQ7Q2LqVYy", who:"니트, 패딩 줄어들까 봐 손빨래하는 사람", name:"울샴푸 3L, 한 달에 1만 명 넘게 사는 울세제 1등" },
-    { n:88, id:"cp88", url:"https://link.coupang.com/a/iQ7ROg0MIS", who:"겨울에 방에서 빨래 말리는 사람", name:"피죤 실내건조 2L, 방에 널어도 꿉꿉한 냄새 안 나게" }
-  ]},
-  { title: "겨울 바람, 보풀, 손 시림 한 번에 끝내는 3종", badge: "", off:55, go:"구경하기 →", items: [
-    { n:83, id:"cp83", url:"https://link.coupang.com/a/iQO9C6xnm9", who:"니트 보풀 때문에 옷 버리려던 사람", name:"세탁소에서 쓰는 강력 보풀제거기, 12만 대 팔린 그거" },
-    { n:84, id:"cp84", url:"https://link.coupang.com/a/iQPaXzDhp6", who:"창문 틈 바람에 코 시린 사람", name:"창문 틈 막는 20m 대용량 문풍지" },
-    { n:85, id:"cp85", url:"https://link.coupang.com/a/iQPcb2udQO", who:"출근길 손 꽁꽁 어는 사람", name:"충전해서 계속 쓰는 자석 손난로, 둘로 나눠 양손에" }
-  ]},
-  { title: "머리 말리는 시간 반으로, 극세사 헤어터번", badge: "", go:"구경하기 →", items: [
-    { n:82, id:"cp82", url:"https://link.coupang.com/a/iQv36e0kfc", who:"머리 말리다 팔 아픈 사람", name:"감고 쓰기만 하면 되는 극세사 헤어타올 2개" }
-  ]},
-  { title: "공기청정기 밀고 다니는 바퀴 받침대", badge: "", off:10, go:"구경하기 →", items: [
-    { n:81, id:"cp81", url:"https://link.coupang.com/a/iPZv2PSRDE", who:"삼성 비스포크 큐브 공기청정기 쓰는 사람", name:"방마다 끌고 다니는 우레탄 바퀴 받침대, 큐브 전용" }
-  ]},
-  { title: "키 크고 발 편한 반짝이 운동화", badge: "", off:56, go:"구경하기 →", items: [
-    { n:73, id:"cp73", url:"https://link.coupang.com/a/iLPVuuKsW4", who:"사진 찍을 때 키 고민인 사람", name:"별 큐빅 박힌 퀼팅 운동화, 티 안 나게 5cm" },
-    { n:74, id:"cp74", url:"https://link.coupang.com/a/iLPV0XdTkO", who:"하루 종일 걷는 사람", name:"천연 소가죽 통굽 운동화, 발 편하게 6cm" },
-    { n:75, id:"cp75", url:"https://link.coupang.com/a/iLRc63je1Y", who:"치마에도 바지에도 키 7cm 더 갖고 싶은 사람", name:"양가죽 밸런스힐 운동화, 감쪽같이 7cm" }
-  ]},
   { title: "10만 원 내고 세금 10만 원 돌려받는, 느루가 고른 고향 답례품", badge: "연말정산 전에", go:"답례품 고르러 가기 ›", items: [
     { n:30, id:"wl30", url:"https://www.welfarehello.com/r/yfNGtF", who:"고향사랑 대전", name:"성심당 상품권 3만 원권, 빵 사러 줄 서기 전에 먼저" },
     { n:31, id:"wl31", url:"https://www.welfarehello.com/r/8Wn1oc", who:"고향사랑 광주 서구", name:"국내산 한돈 세트 최대 2kg, 굽기만 하면 저녁 끝" },
@@ -309,35 +242,11 @@ const SECTIONS = [
     { n:53, id:"sc53", url:"https://naver.me/GQGxOsVH", who:"발 시려 뒤척이는 밤", name:"신으면 발이 폭신, 수면양말 4켤레" }
   ], blog: { url:"https://cshop.naver.com/neoman_molla/products", text:"🔥 느루가 낋여온 특가 할인 템 전부 보러 가기" } },
   { title: "설거지 귀찮은 날 살려 주는 주방 필수템", badge: "쿠팡 랭킹순 위쪽", off:54, go:"구경하기 →", items: [
-    { n:54, id:"cp54", url:"https://link.coupang.com/a/iLLScKSDka", who:"설거지 많은 집", name:"13L 한 통이면 한참 걱정 없는 주방세제" },
-    { n:55, id:"cp55", url:"https://link.coupang.com/a/iLLSGUAi7g", who:"요리 자주 하는 집", name:"톡톡 뽑아 쓰는 키친타올 15개" },
-    { n:56, id:"cp56", url:"https://link.coupang.com/a/iLLTbigwhg", who:"반찬 소분러", name:"중형 대형 100장, 냉동실 정리 끝 지퍼백" },
-    { n:57, id:"cp57", url:"https://link.coupang.com/a/iLL1uE0mjI", who:"손 트는 사람", name:"잘 안 찢어지는 고무장갑 5세트" },
-    { n:58, id:"cp58", url:"https://link.coupang.com/a/iLL1YQWfjE", who:"기름때 싫은 사람", name:"거품 잘 나는 스펀지 수세미 6개" },
     { n:79, id:"cp79", url:"https://link.coupang.com/a/iNv0QqmguW", who:"싱크대 좁은 자취생", name:"설거지 담가 두기 딱, 녹 안 스는 스텐 설거지 통 8.5L" },
     { n:80, id:"cp80", url:"https://link.coupang.com/a/iNyi0ZD5bw", who:"그릇 둘 데 없는 좁은 주방", name:"싱크대 위에 걸치면 끝, 늘어나는 스텐 식기건조대" }
   ]},
   { title: "욕실이랑 빨래, 떨어지면 큰일 나는 것들", badge: "쿠팡 랭킹순 위쪽", off:44, go:"구경하기 →", items: [
-    { n:59, id:"cp59", url:"https://link.coupang.com/a/iLLTFh92ho", who:"식구 많은 집", name:"3겹 화장지 90롤, 한동안 장 안 봐도 됨" },
-    { n:60, id:"cp60", url:"https://link.coupang.com/a/iLLUJTV1H2", who:"빨래 몰아 하는 사람", name:"드럼용 액상세제 3L 4통" },
-    { n:61, id:"cp61", url:"https://link.coupang.com/a/iLLVd5OMMe", who:"포근한 빨래파", name:"20L 대용량 섬유유연제, 향 오래감" },
-    { n:62, id:"cp62", url:"https://link.coupang.com/a/iLLVIgplXo", who:"욕실 곰팡이 때문에 속 터진 사람", name:"뿌리고 기다리면 끝, 곰팡이 세정제 3개" },
-    { n:63, id:"cp63", url:"https://link.coupang.com/a/iLLWcBdtOS", who:"아기 있는 집", name:"캡형 물티슈 80매 10팩" },
-    { n:64, id:"cp64", url:"https://link.coupang.com/a/iLL2s3AGeO", who:"잇몸 예민한 사람", name:"초미세모 칫솔 6개" },
-    { n:76, id:"cp76", url:"https://link.coupang.com/a/iMhlGpekpM", who:"머리에서 좋은 냄새 나고 싶은 사람", name:"화이트머스크 향 컨디셔너, 지나가면 향 남음" },
     { n:78, id:"cp78", url:"https://link.coupang.com/a/iNm8t4FUrc", who:"수건 세균 찝찝한 사람", name:"세안 후 한 장 쓰고 버리는 페이스타올 300장" }
-  ]},
-  { title: "집에 하나씩은 꼭 있어야 하는 생활템", badge: "쿠팡 랭킹순 위쪽", off:43, go:"구경하기 →", items: [
-    { n:65, id:"cp65", url:"https://link.coupang.com/a/iLLXPVo8K4", who:"옷장 꽉 찬 사람", name:"안 휘는 스텐 옷걸이 60개" },
-    { n:66, id:"cp66", url:"https://link.coupang.com/a/iLLYjQWX2O", who:"여름 이불 둘 데 없는 사람", name:"이불 부피 반으로, 압축 파우치 2개" },
-    { n:67, id:"cp67", url:"https://link.coupang.com/a/iLLYNS389I", who:"전기 히터 쓰는 집", name:"과부하 차단 멀티탭 5구" },
-    { n:68, id:"cp68", url:"https://link.coupang.com/a/iLL2W0tPlk", who:"리모컨 자꾸 죽는 집", name:"AA 건전지 20개 쟁이기" },
-    { n:69, id:"cp69", url:"https://link.coupang.com/a/iLL40O9Ox2", who:"미세먼지 심한 날", name:"KF94 새부리형 마스크 100장" }
-  ]},
-  { title: "장바구니에 꼭 담기는 간식이랑 음료", badge: "쿠팡 랭킹순 위쪽", off:33, go:"구경하기 →", items: [
-    { n:70, id:"cp70", url:"https://link.coupang.com/a/iLL324NRgy", who:"입 심심한 오후", name:"하루 한 봉 견과 50개" },
-    { n:71, id:"cp71", url:"https://link.coupang.com/a/iLL4wNh8zk", who:"탄산 못 끊는 사람", name:"제로콜라 미니캔 30개" },
-    { n:72, id:"cp72", url:"https://link.coupang.com/a/iLL5uWlcaq", who:"물 많이 마시는 집", name:"무라벨 생수 2L 18병" }
   ]},
   { title: "느루가 몰래 쟁인 정리템", badge: "", go:"구경하기 →", items: [
     { n:29, id:"cp29", url:"https://link.coupang.com/a/iKUjPrC404", who:"모자 많은 사람", name:"옷장 위 모자 산사태 끝, 창문 달린 모자 보관함 1+1" }

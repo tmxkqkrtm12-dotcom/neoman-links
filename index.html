@@ -6,7 +6,7 @@
 <title>느루 잇템 🛒 할인템 다 모음</title>
 <meta name="description" content="다들 챙기는데 나만 몰랐던 돈, 혜택, 선물 링크를 한 곳에 모았어요.">
 <meta property="og:title" content="느루 잇템 🛒 할인템 다 모음">
-<meta property="og:description" content="겨울 따끈템, 연말 선물, 고향사랑기부 답례품, 느루가 고른 것만">
+<meta property="og:description" content="겨울 따끈템, 연말 선물, 느루가 고른 것만">
 <meta property="og:image" content="img/profile.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -79,8 +79,8 @@ footer .follow{margin:8px 0 0}footer .follow a{color:inherit;font-size:14px;text
 .hide{display:none!important}
 .xs{display:none!important}
 @supports (overflow:clip){html,body{overflow-x:clip}}  /* hidden이면 가게 칸 sticky가 안 붙음 */
-/* 12/03 가게 고르기(사장 말 '웰로,쿠팡,쇼핑커넥트,카카오샵 등으로 분류를 쉽게'). 칸 순서 = 쿠팡, 쇼핑커넥트, 카카오, 웰로 */
-.shops{position:sticky;top:0;z-index:5;margin:10px -14px 0;padding:8px 14px;background:var(--bg);display:grid;grid-template-columns:.8fr 1fr 1.35fr 1fr 1fr;gap:5px}
+/* 12/03 가게 고르기(사장 말 12/03 '가게로 분류를 쉽게'). 칸 순서 = 쿠팡, 쇼핑커넥트 (12/10 카카오 큐레이터와 웰로 뺌) */
+.shops{position:sticky;top:0;z-index:5;margin:10px -14px 0;padding:8px 14px;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .shops button{font:inherit;min-height:48px;padding:4px 2px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;word-break:keep-all}
 .shops button b{font-size:14px;font-weight:800;letter-spacing:-.4px}
 .shops button small{font-size:11.5px;font-weight:600;color:var(--sub)}
@@ -120,15 +120,12 @@ section{scroll-margin-top:72px}
 // 본부가 고치는 곳: 새 회차는 SECTIONS 맨 앞에 넣는다. 지난 회차는 지우지 않고 아래로 둔다.
 // 번호(n)는 만든 순서대로 계속 늘리고 한 번 준 번호는 바꾸지 않는다(게시물에 "링크 N번"으로 적음, 벤치마킹 11/13).
 const NOTICE = [
-  "이 포스팅은 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공 받습니다.",
-  "이 포스팅은 웰로 파트너스 활동의 일환으로, 이에 따른 수익을 제공받습니다.",
   "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.",
   "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 ];
 // 크리에이터샵 주소 버튼 자리(12/04). 사장이 주소를 줄 때까지 비워 둠. 채우면 가게 고르기 줄 아래에 버튼이 생김
 const CREATOR_SHOP_URL = "https://cshop.naver.com/neoman_molla";
 if (CREATOR_SHOP_URL) { const sh = document.getElementById("shops"); if (sh) sh.insertAdjacentHTML("afterend", '<a class="shop" href="' + CREATOR_SHOP_URL + '" target="_blank" rel="noopener"><span>느루가 고른 샵 보러 가기<small>네이버 크리에이터샵</small></span><span class="arrow">›</span></a>'); }
-const K = id => "https://gift-link.kakao.com/c/" + id;
 const SECTIONS = [
   { title: "집 안 공기 한 방에 데우는 겨울 히터 3가지", badge: "쿠팡 히터 랭킹 1~3위", off:0, go:"구경하기 →", items: [
     { n:1, id:"cp161", url:"https://link.coupang.com/a/jjisXNyTvM", who:"퇴근하고 들어온 방이 냉장고처럼 차가운 사람", name:"풀라스 그래핀 PTC 온풍기 FL-FH1000, 9만 원대" },
@@ -174,10 +171,6 @@ const SECTIONS = [
     { n:31, id:"cp112", url:"https://link.coupang.com/a/iYaV5fUJCS", who:"설거지 수세미 자주 바꾸는 사람", name:"코멧 천연 수세미 5개입, 한 달 2,000명 넘게 산 수세미" },
     { n:32, id:"cp113", url:"https://link.coupang.com/a/iYaXNFst5M", who:"욕실 거울 물자국 닦기 귀찮은 사람", name:"라스픽 미니 스퀴지 밀대, 물기 한 번 쓱 밀면 끝" }
   ]},
-  { title: "이번 주 고향사랑 기부 많이 한 먹거리", badge: "", off:0, go:"구경하기 →", items: [
-    { n:33, id:"wl37", url:"https://www.welfarehello.com/r/g1Bwa1", who:"고향사랑 무주", name:"26년 신동진 햅쌀 10kg, 찰보리 현미 찹쌀까지 증량" },
-    { n:34, id:"wl38", url:"https://www.welfarehello.com/r/LHpBc4", who:"고향사랑 영주", name:"1+1 영주사과 부사 총 6kg, 이번 주 기부 2위" }
-  ]},
   { title: "할머니 겨울 잠옷, 국산 면으로 따뜻하게", badge: "", off:0, go:"구경하기 →", items: [
     { n:35, id:"cp109", url:"https://link.coupang.com/a/iX1rfUcGJw", who:"요양원 계신 엄마 겨울옷 챙기는 사람", name:"어르신샵 할머니 잠옷 세트 겨울 국산, 면 스판 상하복" },
     { n:36, id:"cp110", url:"https://link.coupang.com/a/iX1zEjWeXc", who:"할머니 생신 선물 고민하는 손주", name:"어르신샵 할머니 잠옷 세트 국산 고급, 면 상하복 셋트" }
@@ -195,27 +188,6 @@ const SECTIONS = [
   ]},
   { title: "화장대 위 굴러다니는 립스틱 끝", badge: "", off:55, go:"구경하기 →", items: [
     { n:42, id:"cp103", url:"https://link.coupang.com/a/iXgzcj8M8W", who:"립스틱이 화장대 위를 굴러다녀서 찾을 때마다 짜증 나는 사람", name:"희비키 립스틱 정리함 12칸, 투명 아크릴이라 색이 한눈에 보여요" }
-  ]},
-  { title: "받으면 \"센스 있네\" 소리 듣는 선물 5", badge: "", off:50, items: [
-    { n:43, id:"uqmkWqfr", who:"부모님, 직장 어른", name:"한 입 먹으면 달다 소리 나는 제주 감귤 3kg 이상" },
-    { n:44, id:"q1GUN5b2", who:"동료 여럿", name:"건조한 손과 입술 한 번에, 선물포장 핸드크림 립밤 세트" },
-    { n:45, id:"3sbrX66J", who:"가방 가벼운 게 좋은 친구", name:"폰 지갑 쏙 들어가는 마크니 스트링 파우치백 7종" },
-    { n:46, id:"k1P0gKII", who:"출근 준비 바쁜 사람", name:"빗질만 해도 볼륨이 사는 무선 빗고데기" },
-    { n:47, id:"qx5bF5fo", who:"2030 친구", name:"하트 별 도트 귀여운 유선 이어폰, C타입도 8핀도 있어요" }
-  ]},
-  { title: "퇴근하고 눕자마자 풀리는 겨울밤 4", badge: "", off:58, items: [
-    { n:48, id:"aZiv5YDb", who:"퇴근하면 다리 무거운 사람", name:"소파에 앉아 발 올리면 따끈, 온열 종아리 마사지기" },
-    { n:49, id:"RJj9C81B", who:"혼자 자는 겨울밤", name:"끌어안고 자는 80cm 고양이 바디필로우" },
-    { n:50, id:"bDaClVu9", who:"책상 건조한 사람", name:"핑구가 지켜 주는 책상 위 무드등 미니 가습기" },
-    { n:51, id:"XkLwj18p", who:"허리 배 시린 날", name:"허리 배 어깨 어디든 따끈한 전기 온열찜질기" }
-  ]},
-  { title: "자취방 식탁이 카페 되는 주방템", badge: "", items: [
-    { n:52, id:"3KR4uIHs", who:"집들이, 홈카페", name:"식탁에 올리면 호텔 바 분위기, 크리스탈 와인잔 2P" },
-    { n:53, id:"bhWYp8O6", who:"자취방 식탁", name:"채소색 미니 접시 5개, 앞접시 하나로 브런치 카페" }
-  ]},
-  { title: "수건 한 장, 청소기 하나로 집 컨디션 올리는 템", badge: "", items: [
-    { n:54, id:"8I6UXXsd", who:"집들이, 신혼", name:"호텔 수건 4장 세트, 샤워 끝에 집이 호텔 되는 40수 코마사" },
-    { n:55, id:"JvOmKWWv", who:"이불 털기 귀찮은 집", name:"눕기 전 침대 진드기부터, 유선 이불 침구청소기" }
   ]},
   { title: "발 시린 겨울, 느루가 고른 따뜻템 4", badge: "네이버 할인", off:67, go:"구경하기 →", items: [
     { n:56, id:"sc50", url:"https://naver.me/5ajfvPAA", who:"침대 추운 자취생", name:"누우면 이불 속이 따끈, 곰표 탄소매트 전기요 미니싱글" },
@@ -240,25 +212,6 @@ const SECTIONS = [
     { n:67, id:"sc27", url:"https://naver.me/xD8fqIEA", who:"알약 싫은 친구", name:"간식처럼 먹는 젤리 비타민C 2통" },
     { n:68, id:"sc28", url:"https://naver.me/5LQ6vkwt", who:"아침마다 커피", name:"아침 커피가 점심까지 따끈, 책상 텀블러" }
   ], blog: { url:"https://cshop.naver.com/neoman_molla/products", text:"🔥 느루가 낋여온 특가 할인 템 전부 보러 가기" } },
-  { title: "연말 선물, 상품권 말고 상자째 가는 6개", badge: "12/16까지 주소 받기", items: [
-    { n:69, id:"CG1W94pa", who:"엄마 아빠", name:"부사사과 3.5kg, 현관 앞에 빨간 사과 한 상자" },
-    { n:70, id:"Dz5UhMg6", who:"뭘 좋아하실지 모르는 어른", name:"오설록 프리미엄 티 컬렉션 10가지 맛" },
-    { n:71, id:"1n87stxP", who:"애인", name:"루오딘 CD플레이어 & 블루투스 스피커" },
-    { n:72, id:"mkCrcXM8", who:"친구", name:"두마로 애니 숄더백, 맨날 입는 그 색으로" },
-    { n:73, id:"0MLHPjjq", who:"마니또, 동료", name:"키세스 스마트워치 보조배터리" },
-    { n:74, id:"426OqV9B", who:"연말 집들이", name:"부이 바디 에어 드라이어" }
-  ], blog: { url:"https://blog.naver.com/lee1994_/224479825916", text:"받는 사람별로 고르는 법 블로그에서 보기" } },
-  { title: "연말 동료 선물, 1~3만 원대", badge: "연말", gray:true, items: [
-    { n:75, id:"niQ9wzIp", who:"누구에게나", name:"카카올라 생초콜릿 4종 중 택1" },
-    { n:76, id:"xkj89BkB", who:"감성 좋아하는 동료", name:"휴그 레트로 디지털 카메라" },
-    { n:77, id:"xCN648aB", who:"팀 전체", name:"제주 서귀포 유라 감귤" },
-    { n:78, id:"Gpbe7mpn", who:"매일 피곤한 동료", name:"오쏘몰 비타민C 50일분" },
-    { n:79, id:"2z8FIpin", who:"가볍게 챙길 때", name:"오브제 무드 체인지 립밤" }
-  ], blog: { url:"https://blog.naver.com/lee1994_/224473496990", text:"동료 선물 고르는 법 블로그에서 보기" } }
-];
-const EXTRA = [
-  { url:"https://www.welfarehello.com/r/EOj7Vm", t:"어차피 낼 세금 10만 원으로 답례품 받기", s:"고향사랑기부, 연말정산 전에" },
-  { url:"https://www.welfarehello.com/r/d9cuSG", t:"10만 원 기부하고 횡성한우 곰탕 8팩 받기", s:"고향사랑기부 답례품" }
 ];
 const BLOG = [
   { url:"https://blog.naver.com/lee1994_/224480545021", t:"성심당 상품권 고향사랑기부, 집으로 시켰다 반송되는 이유" },
@@ -270,30 +223,30 @@ const BLOG = [
   { url:"https://blog.naver.com/lee1994_/224474262151", t:"개인투자용 국채 몇 년물? 볼 것 5가지" }
 ];
 // 11/20 이번 주 느루 픽: 매주 월요일 본부가 번호만 바꾼다(점검 순서 hq\기획\링크페이지_인기채우기_후보_1120.md). 카드 id는 아래 본 칸에만 있어 번호 찾기가 안 겹친다.
-const PICK = [40, 41, 42, 53, 56, 54, 43];  // 반대 채점 1120: 겨울 제목에 맞게 37 감귤, 62 곰팡이 → 45 온열찜질기, 43 바디필로우
+const PICK = [40, 41, 42, 56];  // 반대 채점 1120: 겨울 제목에 맞게 37 감귤, 62 곰팡이 → 45 온열찜질기, 43 바디필로우
 // 할인율(off)을 칸에 적은 날. 월요일 PICK 바꿀 때 판매 화면을 다시 보고 off 값과 이 날짜를 같이 고친다.
 const OFF_DAY = "11/18";
 // 끝난 묶음(지운 번호). 게시물에 남은 번호를 치면 끝났다고 알려 준다.
 const ENDED = {};  // 12/06 번호를 1부터 다시 매겨서 옛 끝난 번호는 비움. 다음 새 칸 n 은 맨 큰 번호 +1, 그림 id 는 img 폴더에 없는 cp번호
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 // 12/03 가게는 url로만 판정(SECTIONS를 손으로 옮기지 않음). 새 회차를 맨 앞에 넣어도 자기 가게 자리로 감
-const SHOPS = [["cp","쿠팡","쿠팡"],["sc","쇼핑커넥트","쇼핑커넥트"],["kk","카카오","카카오 선물하기"],["wl","웰로","웰로 고향사랑 답례품"],["etc","그 밖","그 밖의 가게"]];
-const shopOf = u => !u || /kakao/.test(u) ? "kk" : /coupang/.test(u) ? "cp" : /welfarehello/.test(u) ? "wl" : /naver/.test(u) ? "sc" : "etc";
+const SHOPS = [["cp","쿠팡","쿠팡"],["sc","쇼핑커넥트","쇼핑커넥트"],["etc","그 밖","그 밖의 가게"]];
+const shopOf = u => /coupang/.test(u) ? "cp" : /naver/.test(u) ? "sc" : "etc";
 const store = u => SHOPS.find(x => x[0] === shopOf(u))[1];
 document.getElementById("notice").innerHTML = NOTICE.map(t => "<p>" + esc(t) + "</p>").join("");  // 반대 채점 1120: 문장마다 줄 바꿈(.notice white-space:pre-line), 글자는 그대로
 const all = {}; for (const sec of SECTIONS) for (const it of sec.items) all[it.n] = Object.assign({go: sec.go}, it);
 let h = "";
 const IMG = "../../../../neoman-links/img/";  // 시안 폴더에서 원본 사진을 읽는 길. 실제 적용할 땐 "img/"로
 document.querySelectorAll("img.avatar").forEach(e => e.src = IMG + "profile.jpg");
-const BTN = u => !u ? "카카오" : /coupang/.test(u) ? "쿠팡" : /naver/.test(u) ? "네이버" : /welfarehello/.test(u) ? "웰로" : "";
-const card = (it, sec) => `<a class="item" id="n${it.n}" data-n="${it.n}" data-shop="${shopOf(it.url)}" href="${it.url || K(it.id)}" target="_blank" rel="noopener"><div class="pic"><img src="${IMG}${it.id}.jpg" alt="${esc(it.name)}" loading="lazy" width="400" height="400"><span class="num">${it.n}번</span><span class="store">${esc(store(it.url))}</span></div><div class="body"><span class="who">${esc(it.who)}</span><span class="name">${esc(it.name)}</span><span class="go">${BTN(it.url)}에서 지금 가격 ›</span></div></a>`;
+const BTN = u => /coupang/.test(u) ? "쿠팡" : /naver/.test(u) ? "네이버" : "";
+const card = (it, sec) => `<a class="item" id="n${it.n}" data-n="${it.n}" data-shop="${shopOf(it.url)}" href="${it.url}" target="_blank" rel="noopener"><div class="pic"><img src="${IMG}${it.id}.jpg" alt="${esc(it.name)}" loading="lazy" width="400" height="400"><span class="num">${it.n}번</span><span class="store">${esc(store(it.url))}</span></div><div class="body"><span class="who">${esc(it.who)}</span><span class="name">${esc(it.name)}</span><span class="go">${BTN(it.url)}에서 지금 가격 ›</span></div></a>`;
 const pk = PICK.map(n => all[n]).filter(Boolean);
 if (pk.length) {
   h += `<section class="pickbox" id="pick"><div class="sec-head"><h2>이번 주 느루 픽</h2></div><p class="picksub">추워지기 전에 쟁여 둘 것만 골랐어요</p><div class="pickrow">`;
   for (const it of pk) h += card(it).replace(/ id="n\d+" data-n="\d+"/, "");
   h += `</div><a class="shop" href="https://cshop.naver.com/neoman_molla/products" target="_blank" rel="noopener"><span>🔥 느루가 낋여온 특가 할인 템<small>네이버 스토어에서 더 많은 할인템 보기</small></span><span class="arrow">›</span></a></section>`;
 }
-// 12/03 가게별 묶음: 쿠팡 → 쇼핑커넥트 → 카카오 선물하기 → 웰로. 한 묶음에 가게가 섞이면 가게마다 나눠 각자 자리로
+// 12/03 가게별 묶음: 쿠팡 → 쇼핑커넥트. 한 묶음에 가게가 섞이면 가게마다 나눠 각자 자리로
 const groups = {}; SHOPS.forEach(x => groups[x[0]] = []);
 SECTIONS.forEach(sec => {
   const parts = {};
@@ -317,18 +270,15 @@ for (const [k, short, full] of SHOPS) {
   }
   h += `</div>`;
 }
-h += `<section data-shop="wl"><div class="sec-head"><h2>연말 전에 챙길 혜택</h2></div>`;
-for (const e of EXTRA) h += `<a class="wide" href="${e.url}" target="_blank" rel="noopener"><div><div class="t">${esc(e.t)}</div><div class="s">${esc(e.s)}</div></div><span class="arrow">›</span></a>`;
-h += `</section>`;
 // 11/19 17:4x 사장 말 "상품페이지에서 반품을 하고싶다고 하면 우리는 어떻게 해야해? 무사히 해드리고 싶은데"
-h += `<section><div class="sec-head"><h2>반품, 교환은 이렇게 해요</h2></div><details class="wide" style="display:block;padding:14px 16px"><summary style="cursor:pointer;font-weight:700">산 물건을 반품하고 싶어요 (눌러서 보기)</summary><div class="s" style="margin-top:10px;line-height:1.7">느루 잇템은 물건을 직접 파는 곳이 아니라, 좋은 물건을 골라 판매처로 연결해 드리는 곳이에요. 그래서 반품과 교환은 <b>산 곳에서 바로</b> 하시면 가장 빨라요.<br><br><b>쿠팡에서 샀다면</b>: 쿠팡 앱 → 마이쿠팡 → 주문목록 → 그 물건의 '교환, 반품 신청'. 기간과 반품비는 상품 상세페이지의 '교환, 반품 안내'에 따라 달라요.<br><b>카카오 선물하기에서 받았거나 샀다면</b>: 카카오톡 → 선물하기 → 선물함 → 고객센터 → 상담하기로 물어보세요.<br><b>네이버 가게(쇼핑커넥트)에서 샀다면</b>: 네이버 주문 내역에서 그 물건을 열고 반품, 교환을 요청해요. 판매하는 가게마다 기간과 비용이 달라요.<br><b>웰로(고향사랑기부)라면</b>: 기부라서 결제 뒤 취소가 어려워요. 답례품이 깨졌거나 잘못 왔다면 웰로 고객센터와 그 지역 답례품 안내에 먼저 알려 주세요.<br><br>반품이 막히거나 판매처 답이 없으면 인스타 @youdonknow_only 로 알려 주세요. 같이 확인해 드릴게요.</div></details></section>`;
+h += `<section><div class="sec-head"><h2>반품, 교환은 이렇게 해요</h2></div><details class="wide" style="display:block;padding:14px 16px"><summary style="cursor:pointer;font-weight:700">산 물건을 반품하고 싶어요 (눌러서 보기)</summary><div class="s" style="margin-top:10px;line-height:1.7">느루 잇템은 물건을 직접 파는 곳이 아니라, 좋은 물건을 골라 판매처로 연결해 드리는 곳이에요. 그래서 반품과 교환은 <b>산 곳에서 바로</b> 하시면 가장 빨라요.<br><br><b>쿠팡에서 샀다면</b>: 쿠팡 앱 → 마이쿠팡 → 주문목록 → 그 물건의 '교환, 반품 신청'. 기간과 반품비는 상품 상세페이지의 '교환, 반품 안내'에 따라 달라요.<br><b>네이버 가게(쇼핑커넥트)에서 샀다면</b>: 네이버 주문 내역에서 그 물건을 열고 반품, 교환을 요청해요. 판매하는 가게마다 기간과 비용이 달라요.<br><br>반품이 막히거나 판매처 답이 없으면 인스타 @youdonknow_only 로 알려 주세요. 같이 확인해 드릴게요.</div></details></section>`;
 h += `<section><div class="sec-head"><h2>블로그 새 글</h2></div>`;
 for (const b of BLOG) h += `<a class="wide" href="${b.url}" target="_blank" rel="noopener"><div class="t">${esc(b.t)}</div><span class="arrow">›</span></a>`;
 h += `<a class="cta" href="https://blog.naver.com/lee1994_" target="_blank" rel="noopener">너만몰라 블로그 전체 보기</a></section>`;
 document.getElementById("app").innerHTML = h;
 // 11/17 사장 말 '사이트마다 검색 창도 하나 … 필요하신게 있으면 물건을 검색하세요! "담요" "핸드크림"': 이름, 받는 사람 글자로 거름
 const sIn = document.getElementById("s"), sMsg = document.getElementById("smsg");
-const CHIPS = [["겨울템", /겨울/], ["연말 선물", /선물/], ["고향 답례품", /답례품/], ["주방", /주방/], ["욕실, 빨래", /욕실/], ["간식", /간식/]];
+const CHIPS = [["겨울템", /겨울/], ["연말 선물", /선물/], ["주방", /주방/], ["욕실, 빨래", /욕실/], ["간식", /간식/]];
 function drawChips() {  // 12/03 지금 보이는 가게 안에서 첫 묶음으로
   let nv = document.querySelector("#pick:not(.xs)") ? '<a href="#pick">이번 주 픽</a>' : "";
   const secs = [...document.querySelectorAll("#app .sgroup:not(.xs) section[data-title]")];
@@ -376,7 +326,7 @@ document.getElementById("find").addEventListener("submit", e => { e.preventDefau
   if (el.closest(".xs")) setShop("all", true);
   el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2000); });
 // 11/19 본부: 주소 끝 #n15 처럼 번호를 붙이면 그 물건으로 바로 이동(노션 자료에서 번호 링크용)
-function goHash(){const g=/^#(cp|sc|kk|wl)$/.exec(location.hash);if(g&&CNT[g[1]]){setShop(g[1],true);return;}const m=/^#n(\d+)$/.exec(location.hash);if(!m)return;const el=document.getElementById("n"+m[1]);if(!el)return;if(el.closest(".xs"))setShop("all",true);el.scrollIntoView({block:"center"});el.style.outline="4px solid #F26B1D";el.style.borderRadius="12px";setTimeout(()=>{el.style.outline=""},4000)}
+function goHash(){const g=/^#(cp|sc)$/.exec(location.hash);if(g&&CNT[g[1]]){setShop(g[1],true);return;}const m=/^#n(\d+)$/.exec(location.hash);if(!m)return;const el=document.getElementById("n"+m[1]);if(!el)return;if(el.closest(".xs"))setShop("all",true);el.scrollIntoView({block:"center"});el.style.outline="4px solid #F26B1D";el.style.borderRadius="12px";setTimeout(()=>{el.style.outline=""},4000)}
 window.addEventListener("hashchange",goHash);window.addEventListener("load",()=>setTimeout(goHash,300));
 </script>
 </body>
